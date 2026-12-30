@@ -1,0 +1,13 @@
+{
+  "name": "wechat-ai-market",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "index": "node scripts/catalogue.mjs --write",
+    "test": "node scripts/catalogue.mjs"
+  },
+  "dependencies": {
+    "zod": "3.23.8"
+  }
+}

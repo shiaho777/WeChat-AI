@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "riverbank-records",
+      "revision": "3da3d691b609542fa9aa9757e6eb1d41f92a48d4d35c7fe23ade481d2acd5d0b",
+      "title": "河岸唱片行",
+      "summary": "初音和阳生都在找同一张绝版唱片。老板说早就卖了，今天却把它挂在了橱窗里。",
+      "author": "小手机示例",
+      "world": "青山町",
+      "faces": [
+        "初音",
+        "阳生"
+      ],
+      "count": 1
+    }
+  ]
+}
