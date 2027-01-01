@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "title": "缺席的第三人",
+  "author": "格式样本",
+  "summary": "关系的另一端引用了没有导出的成员。",
+  "world": "南桥镇",
+  "members": [
+    { "name": "阿晴", "persona": "修伞。" },
+    { "name": "老柯", "persona": "印明信片。" }
+  ],
+  "bonds": [
+    { "a": 0, "b": 2, "label": "邻居", "view": "认识", "other": "认识", "chat": false }
+  ]
+}

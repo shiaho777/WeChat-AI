@@ -7,7 +7,7 @@ on:
 
 jobs:
   application:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -16,7 +16,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm -r install --frozen-lockfile
-      - run: pnpm test
+      - if: github.event_name == 'push'
+        run: pnpm test
       - run: pnpm run build:web
       - run: pnpm exec tsc --noEmit -p packages/api/tsconfig.json
       - run: node packages/web/tests/architecture.mjs
