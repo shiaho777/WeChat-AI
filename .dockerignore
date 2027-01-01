@@ -1,0 +1,8 @@
+.vscode
+.husky
+**/node_modules/**
+**/offline-life.sqlite*
+packages/api/.env
+packages/api/.env.*
+
+**/character-market.sqlite*

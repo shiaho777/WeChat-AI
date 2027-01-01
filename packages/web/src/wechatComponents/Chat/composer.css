@@ -1,0 +1,606 @@
+.wx-composer.wx-composer {
+  padding: 6px 9px max(9px,env(safe-area-inset-bottom));
+  position: relative;
+  isolation: isolate;
+  max-height: calc(100dvh - 120px);
+}
+
+.wx-composer .wx-input-surface {
+  border: 1px solid #ffffffd9;
+  background: rgba(255,255,255,.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 2px 12px #1b283510,inset 0 1px white;
+  position: relative;
+  border-radius: 27px;
+}
+
+.wx-input-surface:focus-within {
+  background: #fff;
+}
+
+.wx-input-row [data-slate-editor=true] {
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 10px;
+  line-height: 24px;
+  max-height: min(26dvh,136px);
+  box-shadow: none;
+}
+
+.wx-input-row [data-slate-editor=true]:focus {
+  background: #f1f2f3;
+  outline: 0;
+  box-shadow: none;
+}
+
+.wx-input-row>button[aria-expanded=true] {
+  background: #e7eaed;
+}
+
+.wx-input-row>button.bg-wechatBrand {
+  border-radius: 20px;
+  min-width: 54px;
+  height: 38px;
+  margin: 1px;
+  font-size: 15px;
+}
+
+.wx-composer[data-expanded=true] [data-slate-editor=true] {
+  min-height: min(42dvh,320px);
+  max-height: min(48dvh,376px);
+  padding-top: 15px;
+}
+
+.wx-composer[data-expanded=true] .wx-input-row {
+  flex-wrap: wrap;
+}
+
+.wx-composer[data-expanded=true] .wx-input-row>div {
+  flex: 1 0 100%;
+  order: -1;
+  margin-bottom: 4px;
+}
+
+.wx-composer[data-expanded=true] .wx-input-row>button:first-child {
+  margin-right: auto;
+}
+
+.wx-expand-input {
+  position: absolute;
+  right: 13px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #687177;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.wx-composer[data-long=true]:not([data-panel]) [data-slate-editor=true] {
+  padding-right: 46px;
+}
+
+.wx-composer:has(.wx-attachment-draft) .wx-expand-input {
+  top: 82px;
+}
+
+.wx-record-mask {
+  backdrop-filter: blur(3px);
+}
+
+.wx-attachment-draft:has(.wx-video-thumb) .wx-video-thumb video {
+  min-width: 0;
+  object-fit: cover;
+  width: 64px;
+  height: 60px;
+}
+
+.wx-dock .wx-tools>label:focus-within:not(:has(:focus-visible)) {
+  outline: none;
+}
+
+.wx-attachment-draft {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+.wx-attachment-draft [data-photo],.wx-attachment-draft .ant-image,.wx-attachment-draft .ant-image img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.wx-attachment-draft>span {
+  overflow: hidden;
+}
+
+.wx-attachment-draft>button {
+  flex: none;
+}
+
+.wx-attachment-draft small {
+  color: #888;
+  font-variant-numeric: tabular-nums;
+}
+
+.wx-attachment-draft>button:last-child {
+  border-radius: 50%;
+  background: #eceef0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #666;
+}
+
+.wx-attachment-draft .wx-video-thumb {
+  width: 64px;
+  height: 60px;
+}
+
+.wx-attachment-draft .wx-video-thumb time {
+  display: none;
+}
+
+.wx-attachment-draft .wx-video-thumb .anticon {
+  font-size: 24px;
+}
+
+.wx-dock {
+  height: 0;
+  flex-shrink: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f9fafbd9;
+  box-shadow: inset 0 1px 0 white;
+  --rest: min(44dvh,348px);
+}
+
+.wx-dock[data-panel] {
+  height: clamp(0px,calc(var(--rest) + var(--offset)),64dvh);
+  margin-top: 7px;
+}
+
+.wx-dock[data-panel=attachment] {
+  --rest: min(42dvh,246px);
+}
+
+.wx-dock[data-large=true] {
+  --rest: 60dvh;
+}
+
+.wx-dock-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  user-select: none;
+}
+
+.wx-grabber {
+  display: grid;
+  flex: none;
+  height: 25px;
+  width: 100%;
+  place-items: center;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.wx-grabber span {
+  height: 4px;
+  width: 38px;
+  border-radius: 4px;
+  background: #c7cace;
+}
+
+.wx-grabber:active span {
+  background: #949a9e;
+}
+
+.wx-composer .wx-tools {
+  display: grid;
+  align-content: start;
+  margin: 0;
+  max-height: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  gap: 17px 6px;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 12px 14px;
+}
+
+.wx-composer .wx-tools> :is(button,label) {
+  font-size: 12px;
+  line-height: 16px;
+  gap: 7px;
+  color: #575b60;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wx-composer .wx-tools> :is(button,label)>span:first-child {
+  font-size: 26px;
+  color: #303336;
+  border-radius: 19px;
+  width: 58px;
+  height: 58px;
+  box-shadow: 0 1px 5px #00000009,inset 0 0 0 1px #00000005;
+}
+
+.wx-composer .wx-tools > :nth-child(4)>span:first-child {
+  color: #ec594b;
+}
+
+.wx-composer .wx-tools> :is(button,label):active>span:first-child {
+  background: #e2e6e9;
+  scale: .94;
+}
+
+.wx-composer .wx-emoji-browser {
+  background: transparent;
+}
+
+.wx-emoji-tabs {
+  align-items: center;
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wx-emoji-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 14px;
+  color: #656b71;
+  padding: 0 9px;
+  font-size: 14px;
+}
+
+.wx-emoji-tabs button[aria-pressed=true] {
+  color: #101314;
+  background: #e5e7ea;
+  font-weight: 550;
+}
+
+.wx-emoji-tabs button .anticon {
+  font-size: 19px;
+}
+
+.wx-emoji-tabs button:nth-child(3) {
+  margin-left: auto;
+}
+
+.wx-emoji-browser nav {
+  scrollbar-width: none;
+}
+
+.wx-emoji-browser nav button {
+  background: #e9ecee;
+  font-size: 13px;
+  border-radius: 14px;
+}
+
+.wx-emoji-browser nav button[aria-pressed=true] {
+  background: #dcefe5;
+  color: #137e46;
+}
+
+.wx-emoji-browser input[type=search] {
+  font-size: 16px;
+}
+
+.wx-emoji-grid {
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: thin;
+  -webkit-touch-callout: none;
+}
+
+.wx-dock:not([data-panel]) {
+  visibility: hidden;
+}
+
+.wx-emoji-grid h3 {
+  color: #83888e;
+  font-size: 12px;
+}
+
+.wx-emoji-grid .grid-cols-8>button {
+  height: 41px;
+  border-radius: 10px;
+}
+
+.wx-emoji-grid .grid-cols-8 img {
+  width: 28px;
+  height: 28px;
+}
+
+.wx-emoji-grid .grid-cols-4>button {
+  border-radius: 14px;
+}
+
+.wx-emoji-grid .grid-cols-4 img {
+  width: 60px;
+  height: 60px;
+}
+
+.wx-emoji-grid button:active {
+  background: #00000009;
+}
+
+.wx-emoji-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 12px;
+  gap: 9px;
+  border-top: 1px solid #0000000b;
+  background: #f7f8f9;
+}
+
+.wx-emoji-actions button {
+  justify-content: center;
+  height: 38px;
+  border-radius: 15px;
+  min-width: 62px;
+  box-shadow: 0 1px 5px #0000000a;
+  touch-action: none;
+}
+
+.wx-emoji-actions button:active {
+  filter: brightness(.94);
+}
+
+.wx-no-emoji {
+  text-align: center;
+  color: #80858b;
+  padding: 20px 0;
+  font-size: 14px;
+}
+
+.wx-emoji-preview {
+  margin: auto;
+  padding: 24px 15px 15px;
+  width: min(274px,86vw);
+  border: none;
+  border-radius: 24px;
+  box-shadow: 0 8px 42px #0002;
+}
+
+.wx-emoji-preview::backdrop {
+  background: #10141c5c;
+  backdrop-filter: blur(5px);
+}
+
+.wx-emoji-preview>div {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+}
+
+.wx-emoji-preview>div>img.size-6 {
+  width: 90px;
+  height: 90px;
+}
+
+.wx-emoji-preview>div>span {
+  scale: 3;
+}
+
+.wx-emoji-preview p {
+  text-align: center;
+  font-size: 15px;
+  margin: 8px 0 18px;
+}
+
+.wx-preview-close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f2f3f4;
+}
+
+.wx-emoji-preview>button:not(.wx-preview-close) {
+  width: 48%;
+  height: 42px;
+  border-radius: 13px;
+  background: #eff1f3;
+  font-size: 14px;
+}
+
+.wx-emoji-preview>button:last-child {
+  background: #07bf61;
+  color: white;
+  margin-left: 4%;
+}
+
+.wx-input-row:has(.wx-voice-modes) {
+  align-items: flex-end;
+}
+
+.wx-voice-modes {
+  border-radius: 15px;
+  background: #edeff1;
+  padding: 3px;
+}
+
+.wx-voice-modes button {
+  border-radius: 13px;
+  min-height: 29px;
+  font-size: 13px;
+}
+
+.wx-voice-modes button[aria-pressed=true] {
+  box-shadow: 0 1px 3px #0001;
+}
+
+.wx-record-opts label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+
+.wx-record-opts input {
+  width: 14px;
+  height: 14px;
+  accent-color: #07b958;
+}
+
+.wx-recorder>button.w-full {
+  font-size: 16px;
+  background: #ebeef0;
+  color: #16191b;
+}
+
+.wx-review-actions button {
+  min-height: 36px;
+  border-radius: 14px;
+}
+
+.wx-record-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  background: linear-gradient(#0d101bb3,#16191def);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  color: white;
+  pointer-events: none;
+}
+
+.wx-record-live {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #a3eb78;
+  color: #103718;
+  border-radius: 28px;
+  padding: 22px 20px;
+  position: relative;
+}
+
+.wx-record-live::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: calc(50% - 9px);
+  background: inherit;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  width: 18px;
+  height: 10px;
+}
+
+.wx-record-live time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wx-record-mask[data-cancel=true] .wx-record-live {
+  color: white;
+  background: #fa5151;
+}
+
+.wx-record-mask p {
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+
+.wx-meter {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  height: 40px;
+}
+
+.wx-meter i {
+  display: block;
+  background: currentColor;
+  border-radius: 4px;
+  width: 3px;
+  height: 4px;
+  transition: height 75ms;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .wx-dock:not([data-dragging=true]) {
+    transition: height .21s cubic-bezier(.2,.76,.3,1),margin .2s;
+  }
+  .wx-input-surface,.wx-input-row [data-slate-editor] {
+    transition: background-color .18s,border-radius .16s;
+  }
+  .wx-input-row>button.bg-wechatBrand,.wx-emoji-preview[open],.wx-record-live,.wx-tools>:is(button,label),.wx-emoji-actions,.wx-emoji-grid>section {
+    animation: wx-enter .19s ease-out;
+  }
+  .wx-input-row>button[aria-expanded=true]:has(+button.bg-wechatBrand) svg,.wx-input-row>button[aria-expanded=true]:last-of-type svg {
+    transform: rotate(45deg);
+  }
+  .wx-input-row>button[aria-expanded]:last-of-type svg {
+    transition: transform .2s;
+  }
+  .wx-tools :is(button,label) span,.wx-emoji-grid button {
+    transition: scale .15s,background-color .16s;
+  }
+}
+
+@container (max-width:355px) {
+  .wx-emoji-tabs button {
+    padding-inline: 6px;
+    gap: 3px;
+  }
+  .wx-composer .wx-tools {
+    padding-inline: 6px;
+  }
+  .wx-composer .wx-tools> :is(button,label)>span:first-child {
+    width: 50px;
+    height: 50px;
+  }
+  .wx-emoji-grid .grid-cols-8 img {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (max-height:480px) {
+  .wx-dock[data-panel] {
+    --rest: 49dvh;
+  }
+  .wx-grabber {
+    height: 18px;
+  }
+  .wx-emoji-actions button {
+    height: 32px;
+  }
+  .wx-emoji-tabs button {
+    height: 30px;
+  }
+  .wx-emoji-browser nav {
+    display: none;
+  }
+}

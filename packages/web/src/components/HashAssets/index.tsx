@@ -1,0 +1,42 @@
+import { useMediaSource } from "@/services/media";
+import { Image, type ImageProps } from "antd";
+import { omit } from "lodash-es";
+import { type AllHTMLAttributes, type ComponentType, memo } from "react";
+
+const whiteImageUrl =
+	"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+
+interface Props<P = AnyObject> extends AllHTMLAttributes<HTMLElement> {
+	useAntdImageComponent?: boolean;
+	component?: ComponentType<P> | string;
+}
+
+const AntdImage = (props: ImageProps) => {
+	if (!props.src) {
+		return <></>;
+	}
+	return <Image {...omit(props, "useAntdImageComponent")} wrapperClassName={props.className} />;
+};
+
+const HashAssets = (props: Props) => {
+	const { src, useAntdImageComponent, component: Component = "img", ...rest } = props;
+	const { url } = useMediaSource(src);
+	const usedSrc = url ?? whiteImageUrl;
+	if (useAntdImageComponent && Component === "img") {
+		return <AntdImage {...(rest as ImageProps)} src={usedSrc} />;
+	}
+	return <Component {...rest} src={usedSrc} />;
+};
+
+const MemoHashAssets = memo(HashAssets);
+
+const createHashElement = (component: string) => {
+	const HashElement = (props: Props) => <MemoHashAssets {...props} component={component} />;
+	return memo(HashElement);
+};
+
+export const h = {
+	img: createHashElement("img"),
+};
+
+export default MemoHashAssets;

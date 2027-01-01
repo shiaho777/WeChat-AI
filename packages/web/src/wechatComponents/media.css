@@ -1,0 +1,309 @@
+.wx-photo-controls.wx-photo-controls {
+  padding: 5px 7px;
+  gap: 4px;
+  border: 1px solid #ffffff20;
+  background: #242526ef;
+  max-width: 96vw;
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+.wx-photo-controls.wx-photo-controls :is(a,button) {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.wx-photo-controls :is(a,button):active {
+  background: #ffffff20;
+}
+
+.wx-photo-controls .fixed {
+  position: fixed;
+  top: max(16px,env(safe-area-inset-top));
+  right: 16px;
+  backdrop-filter: blur(17px);
+  background: #232426bd;
+}
+
+.wx-photo-controls button:not(.fixed),.wx-photo-controls a {
+  width: min(11vw,44px);
+  height: min(11vw,44px);
+}
+
+.wx-photo-preview .ant-image-preview-mask {
+  background: #080809;
+}
+
+.wx-video-thumb {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  background: #121212;
+  border-radius: 11px;
+  color: white;
+  vertical-align: middle;
+}
+
+.wx-video-thumb video {
+  width: 100%;
+  height: 100%;
+  min-width: 84px;
+  max-height: min(40dvh,270px);
+  object-fit: cover;
+}
+
+.wx-video-thumb .anticon {
+  position: absolute;
+  font-size: 38px;
+  filter: drop-shadow(0 1px 5px #0006);
+}
+
+.wx-video-thumb time {
+  position: absolute;
+  bottom: 6px;
+  right: 7px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: #0006;
+  border-radius: 8px;
+  padding: 0 5px;
+}
+
+.wx-video-preview[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  max-width: 100vw;
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  background: #080809;
+  color: white;
+}
+
+.wx-video-preview::backdrop {
+  background: #080809;
+}
+
+.wx-video-preview .phone-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.wx-video-preview .phone-media video {
+  max-height: 100%;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #080809;
+  translate: 0 var(--dy,0);
+}
+
+.wx-video-preview .wx-player-controls,.wx-stage-head {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  color: #fff;
+  background: none;
+}
+
+.wx-video-preview .wx-player-controls {
+  bottom: 0;
+  padding: 36px max(10px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));
+  background: linear-gradient(transparent,#000b);
+}
+
+.wx-stage-head {
+  top: 0;
+  padding: max(14px,env(safe-area-inset-top)) 15px;
+}
+
+.wx-stage-head>* {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #232426bd;
+  border-radius: 50%;
+  font-size: 21px;
+  backdrop-filter: blur(15px);
+  color: white;
+}
+
+.wx-video-preview .wx-player-controls :is(button,p) {
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+.wx-video-preview .wx-player-controls button {
+  font-size: 20px;
+}
+
+.wx-video-preview .wx-player-controls .wx-playback-rate {
+  font-size: 14px;
+}
+
+.wx-video-preview .wx-player-controls input {
+  touch-action: pan-y;
+}
+
+.wx-video-preview .phone-media:fullscreen .wx-player-controls {
+  position: absolute;
+}
+
+.wx-video-preview .phone-media:fullscreen video {
+  height: 100%;
+  max-height: 100%;
+}
+
+.wx-note-main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-height: 27px;
+  font-size: 15px;
+}
+
+.mine :is(.wx-note-main,.wx-speech-line>button:first-child) {
+  flex-direction: row-reverse;
+  margin-left: auto;
+}
+
+.mine :is(.wx-note-main,.wx-speech-line>button:first-child) svg {
+  rotate: 180deg;
+}
+
+.wx-note-progress {
+  display: flex;
+  max-width: 165px;
+  gap: 8px;
+  align-items: center;
+}
+
+.wx-note-progress input {
+  flex: 1;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.wx-playback-rate {
+  min-width: 36px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.wx-message-bubble:has(.wx-voice-note) {
+  padding-block: 7px;
+}
+
+.wx-message-bubble:has(>div>.wx-video-thumb),.wx-message-bubble:has(>div>[data-photo]) {
+  background: transparent !important;
+  padding: 0;
+}
+
+.wx-message-bubble:has(>div>.wx-video-thumb)::before,.wx-message-bubble:has(>div>[data-photo])::before {
+  display: none;
+}
+
+.wx-message-bubble .wx-video-thumb,.wx-message-bubble [data-photo] {
+  max-width: min(48vw,248px);
+}
+
+.wx-message-bubble [data-photo] img {
+  border-radius: 11px;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .wx-voice-note[data-playing=true] svg,.wx-speech-line[data-state=playing] button:first-child svg {
+    animation: wx-sound .72s steps(3) infinite;
+  }
+  .wx-video-preview[open],.wx-note-progress {
+    animation: wx-enter .16s ease-out;
+  }
+  @keyframes wx-sound {
+    from {
+      clip-path: inset(0 62% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+.wx-photo-controls button:not(.fixed),.wx-video-preview .wx-player-controls button {
+  background: transparent;
+  appearance: none;
+  border: 0;
+  color: #fff;
+}
+
+.wx-photo-controls button:not(.fixed):active,.wx-video-preview .wx-player-controls button:active {
+  background: #ffffff1f;
+}
+
+.wx-video-preview .wx-player-controls .wx-playback-rate {
+  background: #ffffff20;
+  font-size: 13px;
+  border-radius: 14px;
+}
+
+.wx-video-preview .wx-player-controls .phone-media-progress {
+  width: 100%;
+}
+
+.wx-note-main svg {
+  width: 29px;
+  height: 29px;
+  flex: none;
+}
+
+.wx-voice-note .wx-note-main {
+  min-height: 29px;
+}
+
+.wx-note-main,.wx-playback-rate {
+  background: transparent;
+}
+
+.wx-note-progress input {
+  width: 100%;
+  min-width: 42px;
+}
+
+.wx-message-bubble:has(.wx-voice-note) {
+  min-width: 96px;
+}
+
+.wx-video-thumb video {
+  pointer-events: none;
+}
+
+.wx-video-preview a:active {
+  color: #fff;
+}
+
+.wx-message-bubble:has(>div>[data-photo]:only-child) .ant-image {
+  max-width: 100%;
+}

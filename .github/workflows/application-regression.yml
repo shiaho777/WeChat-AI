@@ -1,0 +1,41 @@
+name: Application regression
+
+on:
+  pull_request:
+  push:
+    branches: [main, staging]
+
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm -r install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm run build:web
+      - run: pnpm exec tsc --noEmit -p packages/api/tsconfig.json
+      - run: node packages/web/tests/architecture.mjs
+      - run: packages/api/node_modules/.bin/bun packages/api/tests/lifeQueue.ts
+      - run: packages/api/node_modules/.bin/bun packages/api/tests/lifePush.ts
+      - run: packages/api/node_modules/.bin/bun packages/api/tests/videoCall.ts
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/small-iphone-browser" --no-save playwright@1.56.1
+          sudo apt-get update && sudo apt-get install -y espeak-ng
+          "$RUNNER_TEMP/small-iphone-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - run: |
+          npm --prefix packages/web run dev -- --host 127.0.0.1 --port 5173 --strictPort &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:5173/wechat -o /dev/null; then break; fi
+            sleep 1
+          done
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/small-iphone-browser/node_modules/playwright"
+          for suite in first-chat starter-cast starter-names starter-scenes scene-world market together integration data-integrity group-agent character-life chat-actions chat-daily agent-continuity circles circle-stories offline-life push voice-calls video-calls virtual-world chat-stickers social-services phone-ui message-facts group-cards speech moments-interactions; do
+            node "packages/web/tests/$suite.cjs"
+          done

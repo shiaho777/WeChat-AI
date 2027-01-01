@@ -1,0 +1,14 @@
+{
+ "id":"/wechat",
+ "name":"Small iPhone",
+ "short_name":"Small iPhone",
+ "start_url":"/wechat",
+ "scope":"/",
+ "display":"standalone",
+ "theme_color":"#ededed",
+ "background_color":"#ededed",
+ "icons":[
+ {"src":"/app-192.png","type":"image/png","sizes":"192x192"},
+ {"src":"/app-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+ ]
+}

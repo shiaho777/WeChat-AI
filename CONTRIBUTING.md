@@ -28,7 +28,7 @@
 3. 在仓库根目录用 Node.js 22.18 或更高版本运行以下命令。
 
 ```sh
-npm ci --ignore-scripts
+pnpm install --ignore-scripts --frozen-lockfile
 npm run index
 npm test
 ```
@@ -40,3 +40,7 @@ npm test
 更新时沿用原文件名和成员顺序。新增成员追加在末尾。需要重新安排成员或替换人物时，请使用新分享码，以免已添加的好友和后续补齐的角色对应错误。下架时删除作品文件并重新生成目录。作者也可以通过 Issue 提供分享码和原投稿记录，申请更新或下架。
 
 维护者在合并前检查授权、可见内容和双向关系，运行 `npm test`，确认目录与作品文件一致。更新合入 main 后，客户端重新获取目录即可看到变化。GitHub 缓存可能稍有延迟。下架不会清除 Git 历史、已下载的副本或用户已有的好友与聊天。
+
+## 修改客户端
+
+客户端读取 [main 分支的市场列表](https://raw.githubusercontent.com/shiaho777/WeChat-AI/main/index.json)，在本地搜索，仅在打开作品时按需拉取角色包。修改格式时，请同步检查`scripts/schema.ts` 中的市场校验规则与本项目的 `packages/shared/market.ts`，并保留已有分享码和角色顺序的含义。

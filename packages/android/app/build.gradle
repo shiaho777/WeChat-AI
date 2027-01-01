@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' version '8.13.2' }
+android {
+    namespace 'app.smalliphone.calls'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.smalliphone.calls'
+        minSdk 31
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('web')
+}
+tasks.register('bundleWeb', Exec) {
+    workingDir '../../web'
+    inputs.files(fileTree('src'),fileTree('public'),fileTree('../shared'),'index.html','vite.config.ts','.env.production')
+    outputs.dir layout.buildDirectory.dir('web')
+    commandLine 'node_modules/.bin/vite','build','--outDir',layout.buildDirectory.dir('web').get().asFile.absolutePath,'--emptyOutDir'
+}
+preBuild.dependsOn bundleWeb
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.21'
+}

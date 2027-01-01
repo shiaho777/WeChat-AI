@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "base": "https://s3-cdn.zsh.moe/smoji/{pack}/{id}.webp",
+  "packs": [
+    {
+      "id": "wechat",
+      "label": "微信",
+      "items": [
+        {
+          "id": "cfbjiokjbooa",
+          "label": "微笑"
+        },
+        {
+          "id": "dnpmkgojckpp",
+          "label": "撇嘴"
+        },
+        {
+          "id": "acfopkjeafgo",
+          "label": "色"
+        },
+        {
+          "id": "jipgdemhahkd",
+          "label": "发呆"
+        },
+        {
+          "id": "bpkniflbgoel",
+          "label": "得意"
+        },
+        {
+          "id": "jfeenlghbepm",
+          "label": "流泪"
+        },
+        {
+          "id": "ahpblhnphemb",
+          "label": "害羞"
+        },
+        {
+          "id": "adpdgmnhikpk",
+          "label": "闭嘴"
+        },
+        {
+          "id": "ekiaemffnblk",
+          "label": "睡"
+        },
+        {
+          "id": "cjhcdgnaifif",
+          "label": "大哭"
+        },
+        {
+          "id": "gbjohdflmggg",
+          "label": "尴尬"
+        },
+        {
+          "id": "dflblimjjald",
+          "label": "发怒"
+        },
+        {
+          "id": "gicoabbpajoc",
+          "label": "调皮"
+        },
+        {
+          "id": "idphpfalnnel",
+          "label": "呲牙"
+        },
+        {
+          "id": "jaaecmpahcab",
+          "label": "惊讶"
+        },
+        {
+          "id": "fpmblkedccjd",
+          "label": "难过"
+        },
+        {
+          "id": "fjoogffbhngf",
+          "label": "囧"
+        },
+        {
+          "id": "bdceidnbdcec",
+          "label": "抓狂"
+        },
+        {
+          "id": "jolemgddcbdi",
+          "label": "吐"
+        },
+        {
+          "id": "dbdflokcdgen",
+          "label": "偷笑"
+        },
+        {
+          "id": "lgbaahcihfph",
+          "label": "愉快"
+        },
+        {
+          "id": "gooeehiopigc",
+          "label": "白眼"
+        },
+        {
+          "id": "mppfgjdkjhec",
+          "label": "傲慢"
+        },
+        {
+          "id": "mfmlpbpdgnob",
+          "label": "困"
+        },
+        {
+          "id": "indeojgaapml",
+          "label": "惊恐"
+        },
+        {
+          "id": "dlmodbfpepcf",
+          "label": "憨笑"
+        },
+        {
+          "id": "ldbhdapfahpi",
+          "label": "悠闲"
+        },
+        {
+          "id": "gkjdojggpckd",
+          "label": "咒骂"
+        },
+        {
+          "id": "bilhjnagjpmm",
+          "label": "疑问"
+        },
+        {
+          "id": "kbpfgipgicho",
+          "label": "嘘"
+        },
+        {
+          "id": "pcemmebjfhhe",
+          "label": "晕"
+        },
+        {
+          "id": "abnkfeokgcdo",
+          "label": "衰"
+        },
+        {
+          "id": "kkfopdmnhocl",
+          "label": "骷髅"
+        },
+        {
+          "id": "olckphlfpkga",
+          "label": "敲打"
+        },
+        {
+          "id": "gecfoldebkcg",
+          "label": "再见"
+        },
+        {
+          "id": "beclcnmfbefh",
+          "label": "擦汗"
+        },
+        {
+          "id": "fpkcblhjfdho",
+          "label": "抠鼻"
+        },
+        {
+          "id": "fopfanpacibi",
+          "label": "鼓掌"
+        },
+        {
+          "id": "jpbehkfmnadf",
+          "label": "坏笑"
+        },
+        {
+          "id": "pbnongclhbll",
+          "label": "右哼哼"
+        },
+        {
+          "id": "adacfokbenna",
+          "label": "鄙视"
+        },
+        {
+          "id": "ppihcmojfcmf",
+          "label": "委屈"
+        },
+        {
+          "id": "bppjnhfdiaml",
+          "label": "快哭了"
+        },
+        {
+          "id": "ggcbpfpkjebk",
+          "label": "阴险"
+        },
+        {
+          "id": "jlibbhfjbaeb",
+          "label": "亲亲"
+        },
+        {
+          "id": "imclkcmddapk",
+          "label": "可怜"
+        },
+        {
+          "id": "ajhnofcgcjil",
+          "label": "笑脸"
+        },
+        {
+          "id": "nkifcmopipaf",
+          "label": "生病"
+        },
+        {
+          "id": "fmfkipefmljp",
+          "label": "脸红"
+        },
+        {
+          "id": "effnfnhgmcpm",
+          "label": "破涕为笑"
+        },
+        {
+          "id": "amfjpnnfofjb",
+          "label": "恐惧"
+        },
+        {
+          "id": "cpgdconejaja",
+          "label": "失望"
+        },
+        {
+          "id": "knlekbmmpima",
+          "label": "无语"
+        },
+        {
+          "id": "fhmajlnpnjmd",
+          "label": "嘿哈"
+        },
+        {
+          "id": "pbokkipnfjkg",
+          "label": "捂脸"
+        },
+        {
+          "id": "hgfpfpgahdhn",
+          "label": "奸笑"
+        },
+        {
+          "id": "epheaiffeani",
+          "label": "机智"
+        },
+        {
+          "id": "godkmmpdfolf",
+          "label": "皱眉"
+        },
+        {
+          "id": "elkpknkmejcp",
+          "label": "耶"
+        },
+        {
+          "id": "akijaidnndbj",
+          "label": "吃瓜"
+        },
+        {
+          "id": "jfmmmbjkhfni",
+          "label": "加油"
+        },
+        {
+          "id": "dpipiidpiinn",
+          "label": "汗"
+        },
+        {
+          "id": "gnpjoboppkag",
+          "label": "天啊"
+        },
+        {
+          "id": "djpiaaeicemg",
+          "label": "Emm"
+        },
+        {
+          "id": "gfdobdnngicn",
+          "label": "社会社会"
+        },
+        {
+          "id": "ogpjfkbcbakm",
+          "label": "旺柴"
+        },
+        {
+          "id": "poofplemkpbe",
+          "label": "好的"
+        },
+        {
+          "id": "aahaibiehllk",
+          "label": "打脸"
+        },
+        {
+          "id": "pehgmbolhkgf",
+          "label": "哇"
+        },
+        {
+          "id": "fpnbkohbdopo",
+          "label": "翻白眼"
+        },
+        {
+          "id": "cibpljlgmana",
+          "label": "666"
+        },
+        {
+          "id": "nnpledlhlokj",
+          "label": "让我看看"
+        },
+        {
+          "id": "nonllcochied",
+          "label": "叹气"
+        },
+        {
+          "id": "jmmglanpbhci",
+          "label": "苦涩"
+        },
+        {
+          "id": "fconaacbbpan",
+          "label": "裂开"
+        },
+        {
+          "id": "bnnobcpedhdn",
+          "label": "嘴唇"
+        },
+        {
+          "id": "cemmpfijdogh",
+          "label": "爱心"
+        },
+        {
+          "id": "fnlhjihkmjbp",
+          "label": "心碎"
+        },
+        {
+          "id": "kmnhmnjogkcj",
+          "label": "拥抱"
+        },
+        {
+          "id": "ifjmjdkpgaip",
+          "label": "强"
+        },
+        {
+          "id": "jiaockfllhaa",
+          "label": "弱"
+        },
+        {
+          "id": "blpjgaoepgnb",
+          "label": "握手"
+        },
+        {
+          "id": "dpaegkfocjbl",
+          "label": "胜利"
+        },
+        {
+          "id": "pjglfbblpkdb",
+          "label": "抱拳"
+        },
+        {
+          "id": "glphfemkieji",
+          "label": "勾引"
+        },
+        {
+          "id": "gimbpphboijm",
+          "label": "拳头"
+        },
+        {
+          "id": "dejmnmcaoheo",
+          "label": "OK"
+        },
+        {
+          "id": "kdjkdmanedlb",
+          "label": "合十"
+        },
+        {
+          "id": "lpnhmikkfmgp",
+          "label": "啤酒"
+        },
+        {
+          "id": "njhkchnjbnlk",
+          "label": "咖啡"
+        },
+        {
+          "id": "mloagjiebnhj",
+          "label": "蛋糕"
+        },
+        {
+          "id": "fdlnknbmdocp",
+          "label": "玫瑰"
+        },
+        {
+          "id": "nfconioacfgp",
+          "label": "凋谢"
+        },
+        {
+          "id": "gpiabjcjhnio",
+          "label": "菜刀"
+        },
+        {
+          "id": "ijikcgfhdhhc",
+          "label": "炸弹"
+        },
+        {
+          "id": "knedbjcgpibm",
+          "label": "便便"
+        },
+        {
+          "id": "mpjbgjcglnfc",
+          "label": "月亮"
+        },
+        {
+          "id": "foaaljjloapo",
+          "label": "太阳"
+        },
+        {
+          "id": "dbbgaogmpneb",
+          "label": "庆祝"
+        },
+        {
+          "id": "pgndgdoienki",
+          "label": "礼物"
+        },
+        {
+          "id": "pplpbajdffke",
+          "label": "红包"
+        },
+        {
+          "id": "mhojhdbmokkj",
+          "label": "福"
+        },
+        {
+          "id": "hkppionnmlak",
+          "label": "烟花"
+        },
+        {
+          "id": "hiepkkfdgkda",
+          "label": "爆竹"
+        },
+        {
+          "id": "gchkbfojnhgl",
+          "label": "猪头"
+        },
+        {
+          "id": "ghindkifenbc",
+          "label": "跳跳"
+        },
+        {
+          "id": "bmknmddkpfjf",
+          "label": "发抖"
+        },
+        {
+          "id": "galffggaahlb",
+          "label": "转圈"
+        }
+      ]
+    }
+  ]
+}

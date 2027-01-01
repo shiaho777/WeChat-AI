@@ -1,13 +1,31 @@
 {
-  "name": "wechat-ai-market",
-  "private": true,
-  "type": "module",
-  "engines": { "node": ">=22.18" },
-  "scripts": {
-    "index": "node scripts/catalogue.mjs --write",
-    "test": "node scripts/catalogue.mjs"
-  },
-  "dependencies": {
-    "zod": "3.23.8"
-  }
+	"name": "wechat-ai",
+	"type": "module",
+	"private": true,
+	"version": "2.0.0",
+	"scripts": {
+		"index": "node scripts/catalogue.mjs --write",
+		"test": "node scripts/catalogue.mjs",
+		"dev:web": "pnpm -F @fake-world/web run dev",
+		"build:web": "pnpm -F @fake-world/web run build",
+		"dev:api": "pnpm -F @fake-world/api run dev",
+		"biome:migrate": "biome migrate --write",
+		"lint": "biome lint .",
+		"lint:fix": "biome lint --write .",
+		"check": "biome check .",
+		"check:fix": "biome check --write --unsafe .",
+		"release": "release-it"
+	},
+	"dependencies": { "zod": "^3.23.8" },
+	"devDependencies": {
+		"@biomejs/biome": "^1.8.3",
+		"@types/node": "^20.12.13",
+		"release-it": "^17.3.0",
+		"typescript": "^5.3.3"
+	},
+	"workspaces": ["packages/*"],
+	"engines": {
+		"node": ">=18"
+	},
+	"packageManager": "pnpm@9.1.3+sha512.7c2ea089e1a6af306409c4fc8c4f0897bdac32b772016196c469d9428f1fe2d5a21daf8ad6512762654ac645b5d9136bb210ec9a00afa8dbc4677843ba362ecd"
 }

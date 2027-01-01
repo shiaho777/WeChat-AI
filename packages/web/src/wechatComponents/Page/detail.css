@@ -1,0 +1,658 @@
+.wx-message-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  color: white;
+  background: #28292bed;
+  box-shadow: 0 5px 24px #0003,inset 0 1px 1px #fff2;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  transform-origin: var(--anchor) bottom;
+}
+
+.wx-message-menu[data-side=below] {
+  transform-origin: var(--anchor) top;
+}
+
+.wx-message-menu::backdrop {
+  background: #1019200a;
+}
+
+.wx-command-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  padding: 6px;
+  gap: 3px 0;
+}
+
+.wx-command-grid button {
+  background: none;
+  min-height: 63px;
+  padding: 6px 1px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 16px;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.wx-command-grid button .anticon {
+  font-size: 21px;
+}
+
+.wx-command-grid button:active {
+  background: #fff2;
+  transform: scale(.94);
+}
+
+.wx-command-grid button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+
+.wx-command-grid button[data-command=delete] {
+  color: #ff9797;
+  order: 2;
+}
+
+.wx-command-grid button[data-command=recall] {
+  order: 1;
+}
+
+.wx-selected-message {
+  filter: brightness(.92);
+}
+
+@keyframes wx-pop {
+  from {
+    transform: scale(.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes wx-enter {
+  from {
+    transform: translateY(6px);
+    opacity: .4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .wx-message-menu[open] {
+    animation: wx-pop .155s ease-out;
+  }
+  .wx-command-grid button {
+    transition: transform .12s,background .12s;
+  }
+}
+
+@media (prefers-reduced-transparency:reduce) {
+  .wx-message-menu {
+    background: #28292b;
+  }
+}
+
+.wx-page-head:has(+ :is(.wx-settings-list,.wx-personal,.wx-moment)), .wx-friend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  min-height: 56px;
+  padding: 7px 14px;
+  background: #f3f4f6;
+}
+
+.wx-page-head:has(+ :is(.wx-settings-list,.wx-personal,.wx-moment)) > div:first-child > :first-child, .wx-friend-head > :first-child {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 10px #1826330c,0 0 0 .5px #00000008;
+}
+
+.wx-page-head:has(+ :is(.wx-settings-list,.wx-personal,.wx-moment)) h1 {
+  padding-inline: 14px;
+}
+
+.wx-settings-list.wx-settings-list, .wx-personal, .wx-friend-card {
+  background: #f3f4f6;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.wx-settings-list.wx-settings-list {
+  padding: 4px 0 24px;
+}
+
+.wx-personal {
+  padding: 5px 14px 22px;
+}
+
+.wx-settings-list>section {
+  margin-inline: 14px;
+}
+
+.wx-settings-list>section+section {
+  margin-top: 13px;
+}
+
+.wx-personal>div, .wx-settings-list>section>div.bg-white, .wx-friend-card>:is(section,div):not(.wx-friend-info,.wx-friend-actions) {
+  background: white;
+  border-radius: 18px;
+}
+
+.wx-personal>div+div {
+  margin-top: 13px;
+}
+
+:is(.wx-personal>div,.wx-settings-list>section>div.bg-white,.wx-friend-card>div,.wx-friend-more>div) > :first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+:is(.wx-personal>div,.wx-settings-list>section>div.bg-white,.wx-friend-card>div,.wx-friend-more>div) > :last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.wx-settings-list>section>div.bg-white>div.bg-white:only-child>button:first-child {
+  border-radius: 18px 18px 0 0;
+}
+
+.wx-settings-list>section>div.bg-white>div.bg-white:only-child>button:nth-child(3) {
+  border-radius: 0 0 18px 18px;
+}
+
+.wx-search-settings {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #f3f4f6;
+  padding: 0 14px 5px;
+}
+
+.wx-search-settings>div {
+  border-radius: 24px;
+}
+
+.wx-settings-list:has(.wx-search-settings) section a {
+  gap: 14px;
+}
+
+.wx-setting-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: white;
+  font-size: 17px;
+  width: 28px;
+  height: 28px;
+}
+
+.wx-personal>div:first-child>a:first-child>span:nth-child(2) {
+  display: flex;
+  padding-block: 6px;
+}
+
+.wx-handle-row {
+  position: relative;
+}
+
+.wx-handle-row a>span:nth-child(2) {
+  margin-right: 34px;
+}
+
+.wx-copy-handle {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 32px;
+  flex: none;
+  color: #8795a8;
+  border-radius: 18px;
+}
+
+.wx-handle-row .wx-copy-handle {
+  position: absolute;
+  right: 36px;
+  inset-block: 7px;
+}
+
+.wx-copy-handle:active,.wx-friend-head button:active,.wx-friend-actions button:active {
+  background: #0001;
+}
+
+.wx-friend-head {
+  background: white;
+}
+
+.wx-friend-head button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.wx-friend-card {
+  padding: 0 14px 24px;
+}
+
+.wx-friend-info {
+  margin-inline: -14px;
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 20px 22px;
+  background: white;
+}
+
+.wx-contact-portrait {
+  width: 76px;
+  height: 76px;
+  flex: none;
+}
+
+.wx-contact-portrait .ant-image img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 17px;
+}
+
+.wx-friend-card .wx-friend-actions {
+  margin: 0 -14px 13px;
+  padding: 8px 12px 12px;
+  background: white;
+  border-radius: 0 0 23px 23px;
+  border-top: .5px solid #1313130c;
+}
+
+.wx-friend-actions>button {
+  position: relative;
+  min-height: 57px;
+  font-weight: 500;
+  font-size: 13px;
+  border-radius: 16px;
+}
+
+.wx-friend-actions>button+button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 22px;
+  width: 1px;
+  background: #0001;
+}
+
+.wx-friend-card > :is(section,.mt-2,.wx-friend-more) {
+  margin-top: 12px;
+}
+
+.wx-friend-more :is(div,details) {
+  border-radius: inherit;
+}
+
+.wx-friend-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.wx-friend-more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid #aaa;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin-right: 5px;
+}
+
+.wx-friend-more details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.wx-friend-more summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .wx-personal>div,.wx-friend-more details[open] dl,.wx-moment,.wx-friend-info,.wx-settings-list>section {
+    animation: wx-enter .19s ease-out;
+  }
+  .wx-friend-head button[aria-pressed=true] svg {
+    animation: wx-select .24s ease-out;
+  }
+  .wx-friend-more summary::after {
+    transition: transform .2s;
+  }
+  .wx-friend-actions>button {
+    transition: transform .14s ease-out;
+  }
+  .wx-friend-actions>button:active {
+    transform: scale(.94);
+  }
+}
+
+.wx-moment.wx-moment {
+  padding: 20px 16px;
+  overscroll-behavior: contain;
+  font-size: 17px;
+  line-height: 1.48;
+}
+
+.wx-moment>div:first-child {
+  flex: none;
+}
+
+.wx-moment>div:first-child>div>.cursor-pointer {
+  font-weight: 600;
+}
+
+.wx-moment .wx-reactions {
+  margin-top: 13px;
+  background: #f5f6f7;
+  border-radius: 15px;
+  padding: 3px 5px;
+}
+
+.wx-reactions:empty {
+  display: none;
+}
+
+.wx-reactions img {
+  border-radius: 9px;
+}
+
+.wx-reactions .wx-reaction {
+  padding: 9px 0 12px;
+  line-height: 1.5;
+  scroll-margin-top: 15px;
+}
+
+.wx-reactions .wx-reaction:last-child {
+  padding-bottom: 5px;
+}
+
+.wx-reply-source {
+  text-align: left;
+  color: #777;
+  font-size: 13px;
+  border-left: 2px solid #cdd1d6;
+  padding: 0 8px;
+  margin-top: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.wx-reply-source:active {
+  color: #333;
+}
+
+.wx-moment-more {
+  position: relative;
+  background: transparent;
+}
+
+.wx-moment-more::before {
+  content: "";
+  position: absolute;
+  inset: 5px 3px;
+  background: #f0f1f2;
+  border-radius: 8px;
+}
+
+.wx-moment-more svg {
+  position: relative;
+}
+
+.wx-moment-more[aria-expanded=true]::before {
+  background: #dfe2e5;
+}
+
+.wx-moment-popup {
+  z-index: 80;
+}
+
+.wx-moment-popup>div {
+  min-height: 44px;
+  border-radius: 13px;
+  background: #3b3c3ef5;
+  box-shadow: 0 4px 14px #0002;
+  overflow: hidden;
+}
+
+.wx-moment-popup button {
+  font-size: 14px;
+  gap: 3px;
+  min-width: 72px;
+}
+
+.wx-moment-popup button:active {
+  background: #ffffff15;
+}
+
+.wx-audience {
+  background: white;
+}
+
+.wx-audience summary {
+  font-size: 14px;
+  color: #536784;
+  padding: 0 18px;
+}
+
+.wx-audience input {
+  accent-color: #07c160;
+}
+
+.wx-comment-form {
+  background: #f3f4f6;
+  padding: 8px 10px 10px;
+  flex: none;
+  border-top: 1px solid #00000008;
+  max-height: 45dvh;
+  overflow: auto;
+}
+
+.wx-comment-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.wx-comment-line textarea {
+  resize: none;
+  min-width: 0;
+  flex: 1;
+  min-height: 40px;
+  max-height: 112px;
+  line-height: 22px;
+  border-radius: 19px;
+  background: white;
+  padding: 9px 14px;
+  outline: none;
+  font-size: 16px;
+}
+
+.wx-comment-line textarea:focus {
+  box-shadow: 0 0 0 1px #07c16045;
+}
+
+.wx-comment-line button {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+}
+
+.wx-comment-line button[aria-expanded=true] {
+  color: #07ad5c;
+}
+
+.wx-comment-line button[type=submit] {
+  padding: 0 16px;
+  background: #07ae5b;
+  color: white;
+  border-radius: 22px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.wx-comment-line button:disabled {
+  opacity: .45;
+}
+
+.wx-quoted-comment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5d6b7a;
+  font-size: 13px;
+  padding: 0 0 5px 10px;
+}
+
+.wx-comment-emoji {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(37px,1fr));
+  font-size: 24px;
+  padding-top: 8px;
+}
+
+.wx-comment-emoji button {
+  height: 42px;
+}
+
+.wx-comment-form button:active {
+  transform: scale(.94);
+}
+
+.wx-comment-form button[type=submit]:active {
+  background: #07964d;
+}
+
+.wx-moment .wx-reactions [role=button] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wx-moment~.wx-comment-form {
+  padding-bottom: max(10px,env(safe-area-inset-bottom));
+}
+
+.wx-moment~.wx-comment-form .wx-comment-emoji {
+  grid-template-columns: repeat(8,1fr);
+}
+
+.wx-moment~.wx-comment-form .wx-quoted-comment {
+  padding-left: 8px;
+}
+
+.wx-comment-form:not(.wx-moment~.wx-comment-form) {
+  border-radius: 14px;
+}
+
+.wx-comment-form:not(.wx-moment~.wx-comment-form) .wx-comment-line {
+  flex-wrap: wrap;
+}
+
+.wx-comment-form:not(.wx-moment~.wx-comment-form) textarea {
+  flex-basis: 100%;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .wx-quoted-comment,.wx-comment-emoji,.wx-audience details[open]>div {
+    animation: wx-enter .16s ease-out;
+  }
+  .wx-page-head:has(+ .wx-moment) button[aria-pressed=true] svg {
+    animation: wx-select .24s ease-out;
+  }
+}
+
+.wx-message-menu {
+  overflow: visible;
+}
+
+.wx-command-scroll {
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  scrollbar-width: none;
+}
+
+.wx-message-menu::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--anchor);
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: #28292bed;
+  pointer-events: none;
+}
+
+.wx-message-menu[data-side=below]::after {
+  top: auto;
+  bottom: 100%;
+  border-color: transparent;
+  border-bottom-color: #28292bed;
+}
+
+.wx-command-grid:has(>button:nth-child(11)) {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+
+#wx-contact-notes {
+  display: grid;
+  gap: 14px;
+}
+
+#wx-contact-notes label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: #596469;
+}
+
+#wx-contact-notes :is(input,textarea) {
+  min-height: 44px;
+  resize: none;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  color: #191919;
+  background: #f3f4f6;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+#wx-contact-notes :is(input,textarea):focus {
+  box-shadow: inset 0 0 0 1px #07ae5b80;
+}
+
+#screen .ant-drawer-content-wrapper:has(#wx-contact-notes) {
+  border-radius: 24px 24px 0 0;
+}

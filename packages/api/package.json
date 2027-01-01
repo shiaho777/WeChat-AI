@@ -1,0 +1,25 @@
+{
+	"name": "@fake-world/api",
+	"private": true,
+	"scripts": {
+		"dev": "bun run --watch src/index.ts",
+		"start": "bun run src/index.ts",
+		"push:keys": "web-push generate-vapid-keys --json"
+	},
+	"dependencies": {
+		"@ai-sdk/openai": "^0.0.37",
+		"@elysiajs/cors": "^1.0.4",
+		"ai": "^3.2.32",
+		"elysia": "^1.0.27",
+		"elysia-rate-limit": "^4.1.0",
+		"nanoid": "^5.0.5",
+		"web-push": "4.0.0",
+		"zod": "^3.23.8"
+	},
+	"devDependencies": {
+		"@types/web-push": "3.6.4",
+		"bun": "^1.1.18",
+		"bun-types": "^1.1.18",
+		"typescript": "^5.3.3"
+	}
+}
